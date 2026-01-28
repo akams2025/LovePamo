@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ku">
+<head>
+<meta charset="UTF-8">
+<title>💖 Romantic Surprise</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  background:radial-gradient(circle,#2b0000,#000);
+  color:white;
+  font-family: "Segoe UI", sans-serif;
+  overflow:hidden;
+}
+
+/* ❤️ Heart */
+#heart{
+  font-size:90px;
+  cursor:pointer;
+  animation:pulse 1.5s infinite;
+}
+@keyframes pulse{
+  0%{transform:scale(1)}
+  50%{transform:scale(1.2)}
+  100%{transform:scale(1)}
+}
+
+/* Countdown */
+#countdown{
+  font-size:60px;
+  margin-top:20px;
+  display:none;
+}
+
+/* 💍 Ring */
+#ring{
+  font-size:80px;
+  display:none;
+  animation:pop 1s forwards;
+}
+@keyframes pop{
+  from{transform:scale(0);opacity:0}
+  to{transform:scale(1);opacity:1}
+}
+
+/* 💌 Envelope */
+#envelope{
+  width:220px;
+  height:140px;
+  background:#c0392b;
+  position:relative;
+  margin-top:30px;
+  display:none;
+  animation:float 2s infinite ease-in-out;
+}
+@keyframes float{
+  0%{transform:translateY(0)}
+  50%{transform:translateY(-10px)}
+  100%{transform:translateY(0)}
+}
+
+#envelope:before{
+  content:"";
+  position:absolute;
+  top:-70px;
+  left:0;
+  width:0;
+  height:0;
+  border-left:110px solid transparent;
+  border-right:110px solid transparent;
+  border-bottom:70px solid #e74c3c;
+}
+
+/* 💖 Message */
+#message{
+  display:none;
+  text-align:center;
+  font-size:22px;
+  margin-top:25px;
+  animation:fadeIn 3s forwards;
+}
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* 🕒 Date */
+#date{
+  position:fixed;
+  bottom:15px;
+  font-size:14px;
+  opacity:0.8;
+}
+</style>
+</head>
+
+<body>
+
+<div id="heart">❤️</div>
+<div id="countdown">3</div>
+<div id="ring">💍</div>
+
+<div id="envelope"></div>
+
+<div id="message">
+  زۆر زۆرم خۆش ئەوێیت ئەوە لەبیر مەکە 💖<br><br>
+  پەمۆکەی ئاکامی 🥰💋❤
+</div>
+
+<div id="date"></div>
+
+<script>
+const heart = document.getElementById("heart");
+const countdown = document.getElementById("countdown");
+const ring = document.getElementById("ring");
+const envelope = document.getElementById("envelope");
+const message = document.getElementById("message");
+
+heart.onclick = () => {
+  heart.style.display="none";
+  countdown.style.display="block";
+
+  let n = 3;
+  countdown.innerText = n;
+
+  let timer = setInterval(()=>{
+    n--;
+    countdown.innerText = n;
+    if(n === 0){
+      clearInterval(timer);
+      countdown.style.display="none";
+      ring.style.display="block";
+
+      setTimeout(()=>{
+        envelope.style.display="block";
+        message.style.display="block";
+      },1000);
+    }
+  },1000);
+};
+
+/* Live Date & Time */
+function updateDate(){
+  const d = new Date();
+  document.getElementById("date").innerText =
+    d.toLocaleDateString() + " - " + d.toLocaleTimeString();
+}
+setInterval(updateDate,1000);
+updateDate();
+</script>
+
+</body>
+</html>
